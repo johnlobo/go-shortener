@@ -73,6 +73,7 @@ describe('parseRemoteUser', () => {
   it('accepts typical usernames', () => {
     expect(parseRemoteUser(' david ')).toBe('david');
     expect(parseRemoteUser('d.rodri@x.es')).toBe('d.rodri@x.es');
+    expect(parseRemoteUser('ana+go@x.es')).toBe('ana+go@x.es');
   });
   it.each([null, undefined, '', 'a b', 'x'.repeat(101), 'eve\nadmin', 'a,b'])('rejects %j', (h) => {
     expect(parseRemoteUser(h)).toBeNull();

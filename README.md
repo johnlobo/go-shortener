@@ -1,6 +1,6 @@
 # Go
 
-Acortador de URLs privado para `go.digitalpartners.es`, detrás de Authelia.
+Acortador de URLs privado para `go.digitalpartners.es` (provisional `go.vps1.digitalpartners.es`), detrás de Authentik.
 
 ## Funciones (v1)
 
@@ -14,12 +14,12 @@ Acortador de URLs privado para `go.digitalpartners.es`, detrás de Authelia.
 
 ## Autenticación
 
-La app no tiene login propio. El usuario es la cabecera `Remote-User` que añade el proxy tras validar la sesión en Authelia. Requisitos de seguridad:
+La app no tiene login propio. Caddy consulta a Authentik (forward auth, aplicación única) solo en `/admin*` y pasa el usuario como cabecera `Remote-User`. Requisitos de seguridad:
 
-1. El contenedor no publica puertos; solo es accesible por `proxy-network`.
-2. El proxy borra cualquier `Remote-User` del cliente y solo lo fija desde Authelia en `/admin`.
+1. El contenedor no publica puertos; solo es accesible por la red `proxy`.
+2. Caddy borra cualquier `Remote-User` del cliente y solo lo fija desde Authentik.
 
-Las rutas cortas son públicas (regla `bypass`). Ver [docs/deployment.md](docs/deployment.md).
+Las rutas cortas son públicas. Ver [docs/deployment.md](docs/deployment.md).
 
 ## Stack
 
@@ -32,7 +32,7 @@ npm ci
 DEV_REMOTE_USER=david npm run dev
 ```
 
-`DEV_REMOTE_USER` simula el usuario de Authelia y se ignora en producción. Los datos van a `./data/go.db` (`DATA_DIR` para cambiarlo).
+`DEV_REMOTE_USER` simula el usuario de Authentik y se ignora en producción. Los datos van a `./data/go.db` (`DATA_DIR` para cambiarlo).
 
 ```bash
 npm run lint

@@ -3,7 +3,7 @@ import { Bookmarklet } from '@/components/bookmarklet';
 
 export default function BookmarkletPage() {
   const target = `${publicBaseUrl()}/admin/new`;
-  // Opens the authenticated app in a popup (no fetch), so Authelia handles the session.
+  // Opens the authenticated app in a popup (no fetch), so Authentik handles the session.
   const code = `javascript:(()=>{window.open(${JSON.stringify(target)}+'?url='+encodeURIComponent(location.href),'go-shorten','popup,width=560,height=640')})()`;
   return (
     <main className="card max-w-xl space-y-4">

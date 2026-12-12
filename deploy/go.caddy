@@ -1,0 +1,20 @@
+# Go (acortador). Bloque para el final de /home/ubuntu/docker/caddy/Caddyfile.
+# /admin* pasa por el forward auth de Authentik (outpost embebido en authentik-server:9000);
+# el resto (redirecciones cortas y estáticos) es público.
+# Nombre definitivo go.digitalpartners.es cuando exista el DNS en Opalstack.
+go.vps1.digitalpartners.es {
+	# route: ejecuta las directivas en el orden escrito.
+	route {
+		# Nunca aceptar la identidad que mande el cliente.
+		request_header -Remote-User
+		# Rutas del outpost (callback de login, sign_out).
+		reverse_proxy /outpost.goauthentik.io/* authentik-server:9000
+		forward_auth /admin* authentik-server:9000 {
+			uri /outpost.goauthentik.io/auth/caddy
+			# Mayúsculas exactas; se renombra a la cabecera que lee la app.
+			copy_headers X-Authentik-Username>Remote-User
+			trusted_proxies private_ranges
+		}
+		reverse_proxy go-shortener:3000
+	}
+}

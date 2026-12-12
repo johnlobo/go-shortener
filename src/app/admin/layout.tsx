@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return (
       <main className="mx-auto max-w-md p-10 text-center">
         <h1 className="text-xl font-semibold">No autenticado</h1>
-        <p className="mt-2 text-sm text-zinc-500">Accede a través de go.digitalpartners.es para iniciar sesión.</p>
+        <p className="mt-2 text-sm text-zinc-500">Accede a través del dominio público de Go para iniciar sesión.</p>
       </main>
     );
   }
@@ -24,6 +24,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/new" className="hover:underline">Nuevo</Link>
           <Link href="/admin/bookmarklet" className="hover:underline">Bookmarklet</Link>
           <span className="text-zinc-500">{user}</span>
+          <a href="/outpost.goauthentik.io/sign_out" className="hover:underline">Salir</a>
         </nav>
       </header>
       {children}

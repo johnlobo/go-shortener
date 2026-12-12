@@ -79,8 +79,9 @@ export function isExpired(expiresAt: string | null, now: Date): boolean {
   return expiresAt !== null && new Date(expiresAt).getTime() <= now.getTime();
 }
 
-// Authelia usernames: keep it strict so a malformed header never becomes an owner.
-const USER_PATTERN = /^[A-Za-z0-9._@-]{1,100}$/;
+// Identity-provider usernames (Authentik allows letters, digits and @.+-_).
+// Keep it strict so a malformed header never becomes an owner.
+const USER_PATTERN = /^[A-Za-z0-9._@+-]{1,100}$/;
 
 export function parseRemoteUser(header: string | null | undefined): string | null {
   const user = (header ?? '').trim();
