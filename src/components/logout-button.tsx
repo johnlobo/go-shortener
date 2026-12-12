@@ -2,10 +2,6 @@
 
 import { useRef } from 'react';
 
-// Authentik's outpost clears the Go session and then runs the provider's
-// invalidation flow, which ends the Authentik session and shows its login page.
-const SIGN_OUT_URL = '/outpost.goauthentik.io/sign_out';
-
 export function LogoutButton() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
@@ -23,7 +19,10 @@ export function LogoutButton() {
           <button type="button" className="btn-secondary" onClick={() => dialog.current?.close()} autoFocus>
             Cancelar
           </button>
-          <a href={SIGN_OUT_URL} className="btn-danger">Cerrar sesión</a>
+          {/* POST: ends Go's session, then Authentik's, and comes back to the login. */}
+          <form action="/auth/logout" method="post">
+            <button className="btn-danger">Cerrar sesión</button>
+          </form>
         </div>
       </dialog>
     </>

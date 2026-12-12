@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
+import { oidcEnabled } from '@/lib/oidc';
 import { LogoutButton } from '@/components/logout-button';
 
 export const dynamic = 'force-dynamic';
@@ -7,10 +9,12 @@ export const dynamic = 'force-dynamic';
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   if (!user) {
+    // Expired or invalid session: log in again (middleware covers the no-cookie case).
+    if (oidcEnabled()) redirect('/auth/login?next=/admin');
     return (
       <main className="mx-auto max-w-md p-10 text-center">
         <h1 className="text-xl font-semibold">No autenticado</h1>
-        <p className="mt-2 text-sm text-zinc-500">Accede a través del dominio público de Go para iniciar sesión.</p>
+        <p className="mt-2 text-sm text-zinc-500">Configura OIDC_* o DEV_USER para entrar.</p>
       </main>
     );
   }

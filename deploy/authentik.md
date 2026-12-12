@@ -1,18 +1,17 @@
-# Alta de Go en Authentik
+# Alta de Go en Authentik (OIDC)
 
 En https://auth.vps1.digitalpartners.es (Admin interface):
 
-1. **Grupo** `go-users` con los usuarios que pueden crear enlaces.
-2. **Applications > Providers > Create > Proxy Provider**
-   - Name: `go`
-   - Authorization flow: `default-provider-authorization-implicit-consent`
-   - Invalidation flow: `default-invalidation-flow` (cierra también la sesión de Authentik al pulsar "Salir"; `default-provider-invalidation-flow` solo cierra la de Go)
-   - Modo: **Forward auth (single application)**
-   - External host: `https://go.vps1.digitalpartners.es`
-   - Unauthenticated Paths: vacío (Caddy solo consulta a Authentik en `/admin*`).
-3. **Applications > Create**: name `Go`, slug `go`, provider `go`.
-   En *Policy / Group / User Bindings* añadir el grupo `go-users`. Sin binding, cualquier usuario de Authentik (incluidos los que se registren) podría crear enlaces.
-4. **Outposts > authentik Embedded Outpost > Edit**: añadir la aplicación `Go`.
+1. **Grupo** `go-users` con los usuarios que pueden entrar.
+2. **Applications > Providers > Create > OAuth2/OpenID Provider**
+   - Name: `go-oidc`, Client type: **Confidential**
+   - Authorization flow: `default-provider-authorization-implicit-consent` (sin pantalla de consentimiento)
+   - Invalidation flow: `default-invalidation-flow` (cierra también la sesión de Authentik)
+   - Redirect URIs: `https://go.vps1.digitalpartners.es/auth/callback` (Authorization, strict)
+     y `https://go.vps1.digitalpartners.es/admin` (Logout, strict)
+   - Scopes: `openid`, `profile`, `email`. Subject mode por defecto.
+3. **Applications**: aplicación `Go`, slug `go`, provider `go-oidc`, binding al grupo `go-users`.
+   Issuer resultante: `https://auth.vps1.digitalpartners.es/application/o/go/`.
+4. Copiar Client ID y Client Secret al `.env` de Go.
 
-
-Al cambiar a `go.digitalpartners.es` hay que actualizar el External host, el bloque de Caddy y `PUBLIC_BASE_URL`.
+Al cambiar a `go.digitalpartners.es` hay que actualizar las dos URIs, el bloque de Caddy y `PUBLIC_BASE_URL`.

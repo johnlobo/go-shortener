@@ -1,6 +1,6 @@
 # Go
 
-Acortador de URLs privado para `go.digitalpartners.es` (provisional `go.vps1.digitalpartners.es`), detrás de Authentik.
+Acortador de URLs privado para `go.digitalpartners.es` (provisional `go.vps1.digitalpartners.es`), con login OIDC en Authentik.
 
 ## Funciones (v1)
 
@@ -14,25 +14,27 @@ Acortador de URLs privado para `go.digitalpartners.es` (provisional `go.vps1.dig
 
 ## Autenticación
 
-La app no tiene login propio. Caddy consulta a Authentik (forward auth, aplicación única) solo en `/admin*` y pasa el usuario como cabecera `Remote-User`. Requisitos de seguridad:
+OIDC (authorization code + PKCE) contra Authentik, transparente para el usuario:
 
-1. El contenedor no publica puertos; solo es accesible por la red `proxy`.
-2. Caddy borra cualquier `Remote-User` del cliente y solo lo fija desde Authentik.
+- Entrar en `/admin` sin sesión lleva al login de Authentik y el callback `/auth/callback` devuelve a la página pedida (también la del bookmarklet).
+- Go guarda su propia sesión en una cookie firmada (HMAC, HttpOnly, 7 días).
+- "Salir" pide confirmación en Go, cierra la sesión de Go y la de Authentik (logout iniciado por el cliente) y vuelve a `/admin`, que lleva de nuevo al login.
+- Solo entran los usuarios del grupo `go-users` de Authentik. Las redirecciones cortas son públicas.
 
-Las rutas cortas son públicas. Ver [docs/deployment.md](docs/deployment.md).
+Ver [deploy/authentik.md](deploy/authentik.md) y [docs/deployment.md](docs/deployment.md).
 
 ## Stack
 
-Next.js 15 (App Router, salida standalone), React 19, Tailwind 3, SQLite con `node:sqlite` (Node 24), `qrcode`, Vitest. Mismo esquema de Docker y publicación que LinkSafe.
+Next.js 15 (App Router, salida standalone), React 19, Tailwind 3, SQLite con `node:sqlite` (Node 24), `openid-client`, `qrcode`, Vitest. Mismo esquema de Docker y publicación que LinkSafe.
 
 ## Desarrollo
 
 ```bash
 npm ci
-DEV_REMOTE_USER=david npm run dev
+DEV_USER=david npm run dev
 ```
 
-`DEV_REMOTE_USER` simula el usuario de Authentik y se ignora en producción. Los datos van a `./data/go.db` (`DATA_DIR` para cambiarlo).
+Sin variables `OIDC_*`, `DEV_USER` simula el usuario (se ignora en producción). Los datos van a `./data/go.db` (`DATA_DIR` para cambiarlo).
 
 ```bash
 npm run lint
@@ -48,7 +50,10 @@ npm run build
 | `PUBLIC_BASE_URL` | Base de los enlaces cortos y del bookmarklet | `http://localhost:3000` |
 | `DATA_DIR` | Carpeta de la base SQLite | `./data` (`/data` en Docker) |
 | `TZ` | Zona horaria de las fechas mostradas | `Europe/Madrid` |
-| `DEV_REMOTE_USER` | Usuario simulado, solo en desarrollo | — |
+| `OIDC_ISSUER` | Issuer de Authentik | — |
+| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Cliente OIDC de Go | — |
+| `SESSION_SECRET` | Firma de las cookies (32+ caracteres) | — |
+| `DEV_USER` | Usuario simulado, solo en desarrollo sin OIDC | — |
 
 ## Publicación
 

@@ -3,10 +3,11 @@ services:
     image: ghcr.io/johnlobo/go-shortener:latest
     container_name: go-shortener
     restart: unless-stopped
-    # No "ports:" on purpose: the app trusts the Remote-User header, so it must be
-    # reachable only through Caddy on the `proxy` network.
+    # .env (chmod 600, no versionado): OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, SESSION_SECRET
+    env_file: .env
     environment:
       - PUBLIC_BASE_URL=https://go.vps1.digitalpartners.es
+      - OIDC_ISSUER=https://auth.vps1.digitalpartners.es/application/o/go/
       - TZ=Europe/Madrid
     volumes:
       - ./data:/data

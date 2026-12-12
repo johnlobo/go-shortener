@@ -83,7 +83,7 @@ export function isExpired(expiresAt: string | null, now: Date): boolean {
 // Keep it strict so a malformed header never becomes an owner.
 const USER_PATTERN = /^[A-Za-z0-9._@+-]{1,100}$/;
 
-export function parseRemoteUser(header: string | null | undefined): string | null {
+export function parseUsername(header: string | null | undefined): string | null {
   const user = (header ?? '').trim();
   return USER_PATTERN.test(user) ? user : null;
 }

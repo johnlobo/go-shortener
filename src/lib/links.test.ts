@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CODE_ALPHABET, generateCode, isExpired, parseExpiry, parseRemoteUser, referrerHost,
+  CODE_ALPHABET, generateCode, isExpired, parseExpiry, parseUsername, referrerHost,
   validateAlias, validateUrl,
 } from './links';
 
@@ -69,14 +69,14 @@ describe('expiry', () => {
   });
 });
 
-describe('parseRemoteUser', () => {
+describe('parseUsername', () => {
   it('accepts typical usernames', () => {
-    expect(parseRemoteUser(' david ')).toBe('david');
-    expect(parseRemoteUser('d.rodri@x.es')).toBe('d.rodri@x.es');
-    expect(parseRemoteUser('ana+go@x.es')).toBe('ana+go@x.es');
+    expect(parseUsername(' david ')).toBe('david');
+    expect(parseUsername('d.rodri@x.es')).toBe('d.rodri@x.es');
+    expect(parseUsername('ana+go@x.es')).toBe('ana+go@x.es');
   });
   it.each([null, undefined, '', 'a b', 'x'.repeat(101), 'eve\nadmin', 'a,b'])('rejects %j', (h) => {
-    expect(parseRemoteUser(h)).toBeNull();
+    expect(parseUsername(h)).toBeNull();
   });
 });
 
