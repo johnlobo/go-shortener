@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { currentUser } from '@/lib/auth';
+import { LogoutButton } from '@/components/logout-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/new" className="hover:underline">Nuevo</Link>
           <Link href="/admin/bookmarklet" className="hover:underline">Bookmarklet</Link>
           <span className="text-zinc-500">{user}</span>
-          <a href="/outpost.goauthentik.io/sign_out" className="hover:underline">Salir</a>
+          <LogoutButton />
         </nav>
       </header>
       {children}
