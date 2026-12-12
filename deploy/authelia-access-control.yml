@@ -1,0 +1,8 @@
+# Add to access_control.rules in Authelia's configuration.yml, ABOVE any catch-all
+# rule for *.digitalpartners.es. Order matters: first match wins.
+- domain: 'go.digitalpartners.es'
+  resources:
+    - '^/admin([/?].*)?$'
+  policy: 'two_factor' # or one_factor, to match the other apps
+- domain: 'go.digitalpartners.es'
+  policy: 'bypass'

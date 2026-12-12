@@ -1,0 +1,9 @@
+.git
+.github
+.next
+node_modules
+data
+.env*.local
+*.md
+docker-compose.yml
+deploy

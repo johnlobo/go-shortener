@@ -1,0 +1,18 @@
+services:
+  go-shortener:
+    image: ghcr.io/johnlobo/go-shortener:latest
+    container_name: go-shortener
+    restart: unless-stopped
+    # No "ports:" on purpose: the app trusts the Remote-User header, so it must be
+    # reachable only through the reverse proxy on proxy-network.
+    environment:
+      - PUBLIC_BASE_URL=https://go.digitalpartners.es
+      - TZ=Europe/Madrid
+    volumes:
+      - ./data:/data
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
