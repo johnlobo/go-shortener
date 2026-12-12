@@ -20,6 +20,8 @@ export async function GET(request: Request) {
     code_challenge_method: 'S256',
     state,
     nonce,
+    // Always ask for credentials: Go's session is independent of any Authentik session.
+    prompt: 'login',
   });
   const response = NextResponse.redirect(authorizeUrl);
   response.cookies.set(

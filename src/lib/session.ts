@@ -6,7 +6,7 @@ export const LOGIN_COOKIE = 'go_login';
 export const SESSION_TTL_SECONDS = 7 * 24 * 3600;
 export const LOGIN_TTL_SECONDS = 10 * 60;
 
-export type Session = { sub: string; idToken: string };
+export type Session = { sub: string };
 export type LoginState = { state: string; nonce: string; verifier: string; next: string };
 
 const b64 = (buf: Buffer | string) => Buffer.from(buf).toString('base64url');

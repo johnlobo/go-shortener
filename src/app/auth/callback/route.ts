@@ -37,12 +37,12 @@ export async function GET(request: Request) {
   }
   const claims = tokens.claims();
   const sub = parseUsername(typeof claims?.preferred_username === 'string' ? claims.preferred_username : null);
-  if (!sub || !tokens.id_token) return fail('Authentik no devolvió un usuario válido.');
+  if (!sub) return fail('Authentik no devolvió un usuario válido.');
 
   const response = NextResponse.redirect(`${publicBaseUrl()}${login.next}`);
   response.cookies.set(
     SESSION_COOKIE,
-    sign({ sub, idToken: tokens.id_token }, sessionSecret(), SESSION_TTL_SECONDS, now),
+    sign({ sub }, sessionSecret(), SESSION_TTL_SECONDS, now),
     cookieOptions(SESSION_TTL_SECONDS),
   );
   response.cookies.delete(LOGIN_COOKIE);

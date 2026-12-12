@@ -13,7 +13,7 @@ export async function currentSession(): Promise<Session | null> {
   if (!oidcEnabled()) {
     if (process.env.NODE_ENV === 'production') return null;
     const dev = parseUsername(process.env.DEV_USER);
-    return dev ? { sub: dev, idToken: '' } : null;
+    return dev ? { sub: dev } : null;
   }
   const session = verify<Session>((await cookies()).get(SESSION_COOKIE)?.value, sessionSecret(), new Date());
   return session && parseUsername(session.sub) ? session : null;
