@@ -10,6 +10,7 @@ En https://auth.vps1.digitalpartners.es (Admin interface):
    - Redirect URIs: `https://go.vps1.digitalpartners.es/auth/callback` (Authorization, strict)
      y `https://go.vps1.digitalpartners.es/admin` (Logout, strict)
    - Scopes: `openid`, `profile`, `email`. Subject mode por defecto.
+   - Grant types: `authorization_code` y `refresh_token` (si se crea por script/ORM quedan vacíos y el login falla con "Invalid grant_type").
 3. **Applications**: aplicación `Go`, slug `go`, provider `go-oidc`, binding al grupo `go-users`.
    Issuer resultante: `https://auth.vps1.digitalpartners.es/application/o/go/`.
 4. Copiar Client ID y Client Secret al `.env` de Go.
