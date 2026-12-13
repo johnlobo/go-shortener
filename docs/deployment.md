@@ -1,6 +1,6 @@
 # Despliegue en VPS1
 
-Proxy: Caddy 2.11 (red Docker `proxy`). Identidad: Authentik 2026.11 en `auth.vps1.digitalpartners.es`. Nombre provisional `go.vps1.digitalpartners.es` (cubierto por el DNS comodín); `go.digitalpartners.es` necesitará un registro en Opalstack.
+Proxy: Caddy 2.11 (red Docker `proxy`). Identidad: Authentik 2026.11; las apps hacen login en `oauth.vps1.digitalpartners.es` y la administración está en `auth.vps1.digitalpartners.es` (detalles en `johnlobo/vps1-authentik`, `docs/ARQUITECTURA.md`). Nombre provisional `go.vps1.digitalpartners.es` (cubierto por el DNS comodín); `go.digitalpartners.es` necesitará un registro en Opalstack.
 
 ## Autenticación
 

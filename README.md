@@ -18,7 +18,10 @@ OIDC (authorization code + PKCE) contra Authentik, transparente para el usuario:
 
 - Entrar en `/admin` sin sesión lleva al login de Authentik y el callback `/auth/callback` devuelve a la página pedida (también la del bookmarklet).
 - Go guarda su propia sesión en una cookie firmada (HMAC, HttpOnly, 7 días).
-- "Salir" pide confirmación y cierra solo la sesión de Go; la de Authentik (por ejemplo su panel de administración) no se toca. El login de Go pide siempre credenciales (`prompt=login`).
+- "Salir" pide confirmación y cierra la sesión de Go y su sesión de login en `oauth.vps1`; el panel de administración de Authentik (`auth.vps1`) no se ve afectado. (En el repo, sin desplegar: cerrar solo Go y pedir siempre credenciales con `prompt=login`.)
+- Login con página propia de Go en Authentik (flujo `go-authentication`, marca "digitalpartners").
+
+![Login de Go](docs/img/login-go.jpg)
 - Solo entran los usuarios del grupo `go-users` de Authentik. Las redirecciones cortas son públicas.
 
 Ver [deploy/authentik.md](deploy/authentik.md) y [docs/deployment.md](docs/deployment.md).
