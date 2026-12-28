@@ -52,6 +52,9 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             cd /home/ubuntu/docker/go-shortener
+            # Sesión de ghcr.io solo para este despliegue: el token caduca y, guardado en ~/.docker, bloquea a las demás apps.
+            export DOCKER_CONFIG="$(mktemp -d)"
+            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker compose pull go-shortener
             docker compose up -d --no-build
